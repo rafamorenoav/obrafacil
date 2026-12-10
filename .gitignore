@@ -1,0 +1,15 @@
+# Compilación
+target/
+
+# Configuración local con credenciales
+application-local.properties
+
+# IDEs y sistema
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

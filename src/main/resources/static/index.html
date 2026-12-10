@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="ObraFácil: gestión de clientes y obras para pequeñas empresas de construcción y reformas.">
+    <meta name="theme-color" content="#0f1f33">
+    <title>ObraFácil · Panel de control</title>
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.5 8.5a2.12 2.12 0 1 1-3-3L12 9M17.64 15 22 10.64M20.91 11.7l-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header class="topbar">
+    <div class="topbar__inner">
+        <a class="brand" href="#inicio" aria-label="ObraFácil, ir al inicio">
+            <span class="brand__mark"><svg><use href="#i-logo"/></svg></span>
+            <span class="brand__name">ObraFácil</span>
+        </a>
+        <nav class="topnav" aria-label="Secciones">
+            <a href="#clientes">Clientes</a>
+            <a href="#obras">Obras</a>
+        </nav>
+    </div>
+</header>
+
+<main id="inicio" class="container">
+    <section class="hero">
+        <div>
+            <p class="eyebrow">Panel de control</p>
+            <h1>Tus clientes y obras, en un solo sitio</h1>
+            <p class="hero__lead">Registra clientes, asócialos a sus obras y sigue el estado de cada trabajo.</p>
+        </div>
+        <ul class="stats" aria-label="Resumen">
+            <li class="stat"><span class="stat__icon stat__icon--blue"><svg><use href="#i-users"/></svg></span>
+                <span><strong id="stat-clients">–</strong><small>Clientes</small></span></li>
+            <li class="stat"><span class="stat__icon stat__icon--amber"><svg><use href="#i-clock"/></svg></span>
+                <span><strong id="stat-PENDIENTE">–</strong><small>Pendientes</small></span></li>
+            <li class="stat"><span class="stat__icon stat__icon--indigo"><svg><use href="#i-hammer"/></svg></span>
+                <span><strong id="stat-EN_CURSO">–</strong><small>En curso</small></span></li>
+            <li class="stat"><span class="stat__icon stat__icon--green"><svg><use href="#i-check"/></svg></span>
+                <span><strong id="stat-FINALIZADA">–</strong><small>Finalizadas</small></span></li>
+        </ul>
+    </section>
+
+    <!-- ===================== CLIENTES ===================== -->
+    <section id="clientes" class="panel-grid" aria-labelledby="clientes-title">
+        <form id="client-form" class="card form-card" novalidate>
+            <div class="card__head">
+                <h2 id="client-form-title">Nuevo cliente</h2>
+                <span class="tag" hidden id="client-editing-tag">Editando</span>
+            </div>
+            <input type="hidden" name="id">
+            <div class="field">
+                <label for="client-name">Nombre <span class="req" aria-hidden="true">*</span></label>
+                <input id="client-name" name="name" maxlength="100" required autocomplete="name" placeholder="Ej. Ana López García">
+                <small class="field__error" data-error-for="name"></small>
+            </div>
+            <div class="field">
+                <label for="client-email">Email <span class="req" aria-hidden="true">*</span></label>
+                <input id="client-email" name="email" type="email" required autocomplete="email" placeholder="nombre@correo.es">
+                <small class="field__error" data-error-for="email"></small>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="client-phone">Teléfono</label>
+                    <input id="client-phone" name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="600 123 456">
+                    <small class="field__error" data-error-for="phone"></small>
+                </div>
+                <div class="field">
+                    <label for="client-address">Dirección</label>
+                    <input id="client-address" name="address" maxlength="255" autocomplete="street-address" placeholder="Calle, número, ciudad">
+                    <small class="field__error" data-error-for="address"></small>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary">Guardar cliente</button>
+                <button type="button" class="btn btn--ghost" data-action="cancel" hidden>Cancelar</button>
+            </div>
+        </form>
+
+        <article class="card list-card">
+            <div class="card__head">
+                <h2 id="clientes-title">Clientes <span class="count" id="clients-count"></span></h2>
+                <label class="search">
+                    <svg aria-hidden="true"><use href="#i-search"/></svg>
+                    <span class="sr-only">Buscar clientes</span>
+                    <input id="client-search" type="search" placeholder="Buscar por nombre o email">
+                </label>
+            </div>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Nombre</th><th>Contacto</th><th>Dirección</th><th class="col-actions"><span class="sr-only">Acciones</span></th></tr></thead>
+                    <tbody id="clients-body"></tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+    <!-- ===================== OBRAS ===================== -->
+    <section id="obras" class="panel-grid" aria-labelledby="obras-title">
+        <form id="work-form" class="card form-card" novalidate>
+            <div class="card__head">
+                <h2 id="work-form-title">Nueva obra</h2>
+                <span class="tag" hidden id="work-editing-tag">Editando</span>
+            </div>
+            <input type="hidden" name="id">
+            <div class="field">
+                <label for="work-title">Nombre de la obra <span class="req" aria-hidden="true">*</span></label>
+                <input id="work-title" name="title" maxlength="255" required placeholder="Ej. Reforma de baño">
+                <small class="field__error" data-error-for="title"></small>
+            </div>
+            <div class="field">
+                <label for="work-client">Cliente <span class="req" aria-hidden="true">*</span></label>
+                <select id="work-client" name="clientId" required></select>
+                <small class="field__error" data-error-for="clientId"></small>
+            </div>
+            <div class="field">
+                <label for="work-description">Descripción</label>
+                <textarea id="work-description" name="description" maxlength="255" rows="3" placeholder="Trabajos a realizar"></textarea>
+                <small class="field__error" data-error-for="description"></small>
+            </div>
+            <div class="field">
+                <label for="work-address">Dirección de la obra</label>
+                <input id="work-address" name="address" maxlength="255" placeholder="Calle, número, ciudad">
+                <small class="field__error" data-error-for="address"></small>
+            </div>
+            <div class="field-row">
+                <div class="field">
+                    <label for="work-date">Fecha de inicio</label>
+                    <input id="work-date" name="startDate" type="date">
+                    <small class="field__error" data-error-for="startDate"></small>
+                </div>
+                <div class="field">
+                    <label for="work-status">Estado</label>
+                    <select id="work-status" name="status">
+                        <option value="PENDIENTE">Pendiente</option>
+                        <option value="EN_CURSO">En curso</option>
+                        <option value="FINALIZADA">Finalizada</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary">Guardar obra</button>
+                <button type="button" class="btn btn--ghost" data-action="cancel" hidden>Cancelar</button>
+            </div>
+        </form>
+
+        <article class="card list-card">
+            <div class="card__head">
+                <h2 id="obras-title">Obras <span class="count" id="works-count"></span></h2>
+                <div class="chips" role="group" aria-label="Filtrar obras por estado" id="work-filter">
+                    <button type="button" class="chip is-active" data-status="" aria-pressed="true">Todas</button>
+                    <button type="button" class="chip" data-status="PENDIENTE" aria-pressed="false">Pendientes</button>
+                    <button type="button" class="chip" data-status="EN_CURSO" aria-pressed="false">En curso</button>
+                    <button type="button" class="chip" data-status="FINALIZADA" aria-pressed="false">Finalizadas</button>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="table">
+                    <thead><tr><th>Obra</th><th>Cliente</th><th>Inicio</th><th>Estado</th><th class="col-actions"><span class="sr-only">Acciones</span></th></tr></thead>
+                    <tbody id="works-body"></tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="footer">ObraFácil · Proyecto Intermodular DAW · Incremento 1</footer>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<dialog class="dialog" id="confirm-dialog">
+    <form method="dialog">
+        <h3 id="confirm-title">¿Seguro?</h3>
+        <p id="confirm-text"></p>
+        <div class="form-actions form-actions--end">
+            <button value="cancel" class="btn btn--ghost">Cancelar</button>
+            <button value="ok" class="btn btn--danger">Eliminar</button>
+        </div>
+    </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
