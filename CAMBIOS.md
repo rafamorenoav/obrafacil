@@ -45,8 +45,9 @@ No se han añadido presupuestos, materiales, gastos ni login.
   filtro por estado y errores 400/404/409.
 
 ## Interfaz web
-- **Diseño nuevo y moderno**: barra superior fija, tarjetas, tipografía Inter,
-  iconos SVG, insignias de color por estado y **modo oscuro automático**.
+- **Diseño nuevo de estilo vintage Art Déco** (años 20): fondo negro con detalles en oro,
+  marcos dobles, rombos, tipografías Marcellus SC y Josefin Sans, iconos SVG e
+  insignias por estado. Barra superior fija y tarjetas.
 - **Resumen** con el número de clientes y de obras por estado (datos ya existentes).
 - **Modo edición visible**: el formulario cambia a "Editar cliente/obra", se resalta,
   aparece el botón **Cancelar** y la fila editada se marca en la tabla.
